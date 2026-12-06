@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="CVEFlow">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#08111f" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+  <path
+    d="M32 10 47 16v12c0 10.6-6.2 20.2-15 24-8.8-3.8-15-13.4-15-24V16l15-6Z"
+    fill="none"
+    stroke="url(#accent)"
+    stroke-width="4"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M24 27h16M24 34h10"
+    fill="none"
+    stroke="#e2e8f0"
+    stroke-width="4"
+    stroke-linecap="round"
+  />
+</svg>

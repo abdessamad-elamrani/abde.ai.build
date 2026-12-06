@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 1024 1024" role="img" aria-label="Cerebra favicon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1f3f"/>
+      <stop offset="52%" stop-color="#12427a"/>
+      <stop offset="100%" stop-color="#0b74d9"/>
+    </linearGradient>
+    <linearGradient id="cGrad" x1="10%" y1="16%" x2="90%" y2="86%">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect x="40" y="40" width="944" height="944" rx="220" fill="url(#bgGrad)"/>
+  <circle
+    cx="512"
+    cy="512"
+    r="286"
+    fill="none"
+    stroke="url(#cGrad)"
+    stroke-width="136"
+    stroke-linecap="round"
+    stroke-dasharray="1330 520"
+    transform="rotate(-28 512 512)"
+  />
+</svg>

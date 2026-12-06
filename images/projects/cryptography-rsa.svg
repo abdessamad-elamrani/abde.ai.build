@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" role="img" aria-labelledby="title desc">
+  <title id="title">Public lock and private key</title>
+  <desc id="desc">An open yellow padlock represents the public key. A separate purple key represents the private key that opens it.</desc>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".7" fill="#302d27"/>
+    </pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M-1 5 5-1M1 7 7 1" stroke="#382d16" stroke-width="1.1"/>
+    </pattern>
+    <clipPath id="sockets">
+      <path d="M105 0h150v151l-150-34z"/>
+    </clipPath>
+    <path id="key-outline" d="M0 10 9 2h105l10-17h40l20 20v38l-19 18h-40l-13-19-7-11H74v8H60V27H49v9H35V23H19v6H6L0 22Z"/>
+    <mask id="key-hole" maskUnits="userSpaceOnUse" x="-4" y="-25" width="197" height="100">
+      <rect x="-4" y="-25" width="197" height="100" fill="white"/>
+      <path d="m142 2-9 10v17l9 10h14l10-10V12L156 2Z" fill="black"/>
+    </mask>
+    <style>
+      .line {stroke:#1c1c19;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+      .fine {fill:none;stroke:#1c1c19;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+      .label {fill:#eeeae0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600;letter-spacing:1.15px}
+      .guide {fill:none;stroke:#aaa99e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+      @keyframes latch {0%,19%,100% {transform:translateY(0)} 43%,61% {transform:translateY(28px)} 84% {transform:translateY(-2px)}}
+      @media (prefers-reduced-motion:no-preference) {.shackle {animation:latch 3.6s ease-in-out .25s 1 both}}
+      @media (prefers-color-scheme: light) {
+        .label { fill: #252621; }
+        .guide { stroke: #5a594f; }
+        .guide circle { fill: #252621; }
+      }
+    </style>
+  </defs>
+
+  <!-- Drafting marks use the same projected floor as the two objects. -->
+  <g class="guide" opacity=".54">
+    <path d="m74 221 135 33 72-37m-165 24 179-87m-104 105 145-71" stroke-dasharray="3 5"/>
+    <path d="m85 211-14 8m5-7 5 9m184-13 12-6m-9-2 5 8M436 214v8m-4-4h8"/>
+  </g>
+
+  <g transform="translate(-8 -8) scale(1.075)">
+    <path d="m91 210 108 27q6 2 12-1l43-22q5-3-3-5l-112-23z" fill="url(#dots)" opacity=".51"/>
+
+    <!-- Padlock body, die-cast top and shaded side. -->
+    <path class="line" fill="#e2a62d" d="m107 130 106 23 38-20v71q0 8-7 12l-27 15q-5 3-10 2l-100-23z"/>
+    <path fill="url(#hatch)" opacity=".65" d="m212 154 38-21v71q0 8-7 11l-26 15-5 2z"/>
+    <path class="line" fill="#ffda50" d="M105 132q0-6 7-5l94 22q8 2 8 9v68q0 8-8 7l-91-22q-10-2-10-10Z"/>
+    <path class="line" fill="#ffec89" d="m109 127 31-17q5-3 11-2l93 22q11 3 4 7l-30 16q-4 2-9 1l-99-23q-6-2-1-4Z"/>
+    <path d="m111 137 89 21" fill="none" stroke="#fff1ab" stroke-width="2.3" stroke-linecap="round"/>
+    <path class="fine" d="m220 157 24-13m-24 77 19-10"/>
+    <g fill="#302b20" stroke="#27251e" stroke-width="1.4">
+      <ellipse cx="142" cy="125" rx="11" ry="4.3" transform="rotate(13 142 125)"/>
+      <ellipse cx="210" cy="140.6" rx="11.5" ry="4.4" transform="rotate(13 210 140.6)"/>
+    </g>
+    <path d="M201 141q8-2 17 2" fill="none" stroke="#d7a029" stroke-width="1.4" stroke-linecap="round"/>
+    <g clip-path="url(#sockets)">
+      <g class="shackle">
+        <path class="line" fill="#d2cfc0" d="M133 158V76c0-25 14-43 35-43 27 0 51 24 51 54v22q-3 5-10 5-6 0-9-4V87c0-20-15-36-32-36-10 0-17 10-17 25v82z"/>
+        <path d="M138 137V77c0-21 11-37 27-39 18-3 37 10 45 26" fill="none" stroke="#fffdf3" stroke-width="4" stroke-linecap="round"/>
+        <path class="fine" d="M147 121V78c0-10 2-17 6-22m62 28v22m-14 4q8-5 17-2"/>
+        <path d="m201 110 6 3 7-1 4-3q-9-3-17 1Z" fill="url(#dots)"/>
+      </g>
+    </g>
+
+    <!-- Inset escutcheon and keyway on the front plane. -->
+    <g transform="matrix(1 .23 0 1 159 176)">
+      <rect class="line" x="-22" y="-21" width="46" height="46" rx="14" fill="#e7ad32"/>
+      <rect class="line" x="-24.5" y="-23" width="46" height="46" rx="14" fill="#ffe986"/>
+      <path class="line" fill="#26251f" d="M-5 3a8 8 0 1 1 8 0l3 11H-8Z"/>
+      <path d="M-6-6q1-4 5-4" fill="none" stroke="#fff4b9" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g stroke="#1c1c19" stroke-width="1.4" stroke-linecap="round">
+      <path d="m114 200 11 2.5m-11 1 7 1.6m74 12.5 9 2m-5 .9 5 1.2"/>
+    </g>
+  </g>
+
+  <!-- A separate warded key, with a cut-through bow and a visible edge. -->
+  <path d="m269 170 98 37 22 21 24-1 19-16-16-16-33-10-8 6-93-29z" fill="url(#dots)" opacity=".48" transform="translate(12 11)"/>
+  <g transform="matrix(.87 .34 -.47 .66 288 147)">
+    <use href="#key-outline" class="line" fill="#9277b7" mask="url(#key-hole)" transform="translate(4 9)" stroke-width="3.3"/>
+    <path class="line" fill="#967bb9" d="m0 10 4 9v12l6 7h13l-4-9H6l-6-7zm35 13 4 9v13h14l-4-9H35zm25 4 4 9v12h14l-4-9H60zm52 15 4 9 13 19h40l19-18V14l-4-9v38l-19 18h-40Z"/>
+    <use href="#key-outline" class="line" fill="#c8b0f0" mask="url(#key-hole)" stroke-width="3.3"/>
+    <path class="line" fill="none" d="m142 2-9 10v17l9 10h14l10-10V12L156 2Z"/>
+    <path d="m142 3-8 9v15l4 4V19l9-10h13l-5-6z" fill="#8d75a9"/>
+    <path class="fine" d="m138 31 1-12 8-10h13M10 10h91M32 17h57m32-16 7-10h32m13 57-10 9h-29m29 6 4 8m13-24 4 8M84 33l3 5" />
+    <path d="M11 6h92m24-15h31" fill="none" stroke="#eee1ff" stroke-width="2.3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Labels attach to their respective objects. -->
+  <g class="guide">
+    <path d="M30 77h48l32 32 25 6"/>
+    <circle cx="135" cy="115" r="2" fill="#e9e5d9"/>
+    <path d="M438 137h-17l-15 17v25"/>
+    <circle cx="406" cy="179" r="2" fill="#e9e5d9"/>
+  </g>
+  <text class="label" x="30" y="69">PUBLIC LOCK</text>
+  <text class="label" x="372" y="129">PRIVATE KEY</text>
+</svg>
