@@ -1,0 +1,81 @@
+:root {
+  --blue-dots: radial-gradient(circle, rgb(126 172 238 / 39%) 0.9px, transparent 1.4px) 0 0 / 10px 10px;
+}
+
+.site-dots {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+dialog > .site-dots {
+  position: absolute;
+}
+
+body:has(dialog[open] > .site-dots) > .site-dots {
+  visibility: hidden;
+}
+
+.site-dots::before,
+.site-dots::after {
+  content: "";
+  position: absolute;
+  background: var(--blue-dots);
+}
+
+.site-dots::before {
+  right: -2rem;
+  bottom: -3rem;
+  width: min(72vw, 42rem);
+  height: min(65vh, 32rem);
+  opacity: 0.56;
+  --arc: radial-gradient(ellipse 110% 120% at 108% 106%, transparent 58%, black 76%, transparent 96%);
+  -webkit-mask-image: var(--arc);
+  mask-image: var(--arc);
+}
+
+.site-dots::after {
+  top: 0;
+  left: 0;
+  width: 18rem;
+  height: 16rem;
+  opacity: 0;
+  transform: translate3d(calc(var(--dot-x, -20rem) - 50%), calc(var(--dot-y, -20rem) - 50%), 0);
+  background-position: calc(0px - var(--dot-x, 0px)) calc(0px - var(--dot-y, 0px));
+  --spot: radial-gradient(ellipse closest-side, black 10%, transparent 100%);
+  -webkit-mask-image: var(--spot);
+  mask-image: var(--spot);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-dots::before {
+    animation: site-dots-drift 20s ease-in-out infinite alternate;
+    transition: opacity 450ms ease;
+  }
+
+  .site-dots::after {
+    transition: opacity 300ms ease;
+  }
+
+  .site-dots[data-tracking]::before {
+    opacity: 0;
+  }
+
+  .site-dots[data-tracking]::after {
+    opacity: 0.95;
+  }
+}
+
+@keyframes site-dots-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-4rem, -2rem, 0); }
+}
+
+@media print, (forced-colors: active) {
+  .site-dots {
+    display: none;
+  }
+}
