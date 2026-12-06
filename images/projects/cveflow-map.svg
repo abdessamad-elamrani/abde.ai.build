@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 280" role="img" aria-labelledby="title desc">
+  <title id="title">Mapping a vulnerability</title>
+  <desc id="desc">A blue chip marked CVE branches to a pair of affected servers and a log sheet under a magnifying glass.</desc>
+  <defs>
+    <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#163955"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="m-1 1 2-2m-1 6 5-5m-1 6 2-2" stroke="#142c4b" stroke-width="1"/>
+    </pattern>
+    <style>
+      .edge{stroke:#101f32;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+      .etched{fill:none;stroke:#152c43;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+      .guide{fill:none;stroke:#8c9fb4;stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+      .label{fill:#e2edf6;font:600 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:1px}
+    </style>
+    <g id="server" class="edge">
+      <path fill="#6294df" d="m0 16 32-16 66 17v12L66 46 0 29Z"/>
+      <path fill="#3c70a9" d="m66 33 32-16v12L66 46Z"/>
+      <path fill="url(#hatch)" stroke="none" d="m66 33 32-16v12L66 46Z"/>
+      <path fill="#a5d5ff" d="M0 16 32 0l66 17-32 16Z"/>
+      <path class="etched" d="m9 23 25 6.4m5 1.2 4.5 1.1"/>
+      <path d="m54 34 4 1" stroke="#c7f7ff" stroke-width="2.6"/>
+    </g>
+  </defs>
+
+  <!-- Registration ticks and construction lines on the common plane. -->
+  <g class="guide" opacity=".48">
+    <path d="m41 175 125 36 94-49m-119 54 48-25m99-64 57 16 59-31m-105 96 84 26 56-29" stroke-dasharray="3 5"/>
+    <path d="m49 172-10 5m3-8 4 10m350-85 10 3m-6-6 2 9m2 122 10 3m-4-7-3 9"/>
+  </g>
+
+  <!-- The graph forks at a single junction. The fine dark edge lifts the route off the panel. -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m188 161 40 11 32-17 1-20 37-19m-38 39 22 6v14l47 13" stroke="#102033" stroke-width="8"/>
+    <path d="m188 161 40 11 32-17 1-20 37-19m-38 39 22 6v14l47 13" stroke="#75cafd" stroke-width="3.3"/>
+    <path d="m226 170 4 1-1 4m29-39 3-3 4 1m16 39 1 4 4 1" stroke="#ceeaff" stroke-width="1.6"/>
+  </g>
+  <ellipse cx="260" cy="155" rx="6.8" ry="5.6" fill="#163856" stroke="#a1ddff" stroke-width="2.4"/>
+
+  <!-- The affected component. Pins, top plate and inscription use the same projection. -->
+  <g class="edge">
+    <path d="m49 136 119 35 62-32" fill="none" stroke="#233f54" stroke-width="8" opacity=".5" transform="translate(0 11)"/>
+    <g fill="none" stroke="#132b42" stroke-width="7">
+      <path id="pins" d="m68 135-7 5v6l-7 4m29-11-7 5v6l-7 4m29-11-7 5v6l-7 4m29-11-7 5v6l-7 4m29-11-7 5v6l-7 4m29-11-7 5v6l-7 4m29-11-7 5v6l-7 4m43-17 9 2v5l9 3m-9-17 9 2v5l9 3m-9-17 9 2v5l9 3m-9-17 9 2v5l9 3"/>
+    </g>
+    <use href="#pins" fill="none" stroke="#8baec1" stroke-width="3.8"/>
+    <path fill="#4585a9" d="m54 120 62-33 113 32v15l-62 34-113-33Z"/>
+    <path fill="#2b5a7b" d="m167 153 62-34v15l-62 34Z"/>
+    <path fill="url(#hatch)" stroke="none" d="m167 153 62-34v15l-62 34Z"/>
+    <path fill="#8ecde5" d="m54 120 62-33 113 32-62 34Z"/>
+    <path fill="#467fab" d="m74 116 43-24 88 25v10l-43 24-88-25Z"/>
+    <path fill="#6bbde8" d="m74 116 43-24 88 25-43 24Z"/>
+    <path fill="url(#screen)" stroke="none" opacity=".68" d="m75 117 87 25v8l-87-25Z"/>
+    <path fill="#afebff" d="m85 113 32-17 77 22-32 17Z"/>
+  </g>
+  <g transform="matrix(.98 .28 -.62 .64 105 111)" fill="#163149">
+    <circle cx="1" cy="0" r="2.1"/>
+    <text x="15" y="6" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="21" font-weight="800" letter-spacing="1.8">CVE</text>
+  </g>
+
+  <!-- Two linked system modules. -->
+  <use href="#server" x="289" y="90"/>
+  <use href="#server" x="289" y="70"/>
+  <g class="etched">
+    <path d="m317 82 22 5.7m-28.5-2.2 22 5.7m-14-14 3.5 1"/>
+    <path d="m296 89 57 14.7" stroke="#ddf3ff"/>
+  </g>
+
+  <!-- A magnifier picks out a line in the evidence log. -->
+  <g class="edge">
+    <path fill="#527a97" d="m301 186 45-25 73 19v7l-45 26-73-20Z"/>
+    <path fill="#d2e6ef" d="m301 186 45-25 73 19-45 26Z"/>
+    <path class="etched" d="m322 186 44 12m-33-17 39 10m-29-15 19 5m28 6 8 2m-37 10 8 2"/>
+    <path fill="#b68edb" d="m379 187 26 15 3-3 7 4-6 8-8-4 1-3-26-14Z"/>
+    <ellipse cx="365" cy="178" rx="22.2" ry="16.2" transform="rotate(13 365 178)" fill="#9b7cbf"/>
+    <ellipse cx="365" cy="174" rx="22.2" ry="16.2" transform="rotate(13 365 174)" fill="#ceaff1"/>
+    <ellipse cx="365" cy="174" rx="16.8" ry="11.9" transform="rotate(13 365 174)" fill="#bbdfec"/>
+    <path d="m355 171 19 5m-22-.5 11 3" fill="none" stroke="#326882" stroke-width="2.6"/>
+    <path d="m367 165 6 2" fill="none" stroke="#f8fcff" stroke-width="2"/>
+  </g>
+
+  <g class="guide">
+    <path d="M30 61h49l25 23"/>
+    <path d="M372 47h-18l-17 16"/>
+    <path d="M387 239h-21l-14-21"/>
+  </g>
+  <g fill="#c1d9e8">
+    <circle cx="104" cy="84" r="1.9"/><circle cx="337" cy="63" r="1.9"/><circle cx="352" cy="218" r="1.9"/>
+  </g>
+  <g class="label">
+    <text x="30" y="53">COMPONENT</text>
+    <text x="375" y="50">IMPACT</text>
+    <text x="392" y="243">EVIDENCE</text>
+  </g>
+</svg>
